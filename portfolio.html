@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishna's Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background:beige;
+      color: #000000;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #000000;
+      color: beige;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: beige;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffd700;
+    }
+
+    /* Hero Section (Split Layout) */
+    #hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding-top: 70px; /* offset for navbar */
+      background:beige;
+    }
+
+    .hero-left {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .profile-pic {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 4px solid #000000;
+      object-fit: cover;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .hero-right {
+      flex: 1;
+      padding: 40px;
+      text-align: left;
+      animation: fadeInRight 1.5s ease-in-out;
+    }
+
+    .hero-right h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .typed-text {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .hero-buttons {
+      margin-top: 20px;
+    }
+
+    .hero-buttons button {
+      margin: 10px 10px 0 0;
+      padding: 10px 20px;
+      border: none;
+      background: #000000;
+      color:beige;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .hero-buttons button:hover {
+      transform: scale(1.1);
+      background: #333333;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      animation: fadeIn 2s;
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .project-card {
+      background: #000000;
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 15px;
+      transition: transform 0.3s, background 0.3s;
+      text-decoration: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      background: #333333;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000000;
+      color:beige;
+    }
+
+    /* Animations */
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #hero {
+        flex-direction: column;
+      }
+      .hero-left, .hero-right {
+        flex: none;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Krishna's Portfolio</h1>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-left">
+      <img src="kv.jpg" alt="My Photo" class="profile-pic">
+    </div>
+    <div class="hero-right">
+      <h2>Hey There!, I'm <span class="highlight">Krishna</span></h2>
+      <p class="typed-text"></p>
+      <div class="hero-buttons">
+        <button onclick="scrollToSection('projects')">View Projects</button>
+        <button onclick="scrollToSection('contact')">Contact Me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+Self-motivated, detail-oriented, and results-driven Computer Science undergraduate aspiring to become a versatile software developer. Experienced in open-source contributions, collaborative software development, and building scalable, dynamic web applications.
+ Skilled at solving complex programming challenges, designing user-centric interfaces, and implementing efficient solutions using modern technologies. Proficient in full-stack development (React.js, Node.js, Firebase), problem-solving through data structures and algorithms, and applying concepts of cloud computing and database management to real-world projects. Demonstrated ability to work in diverse teams, participate in coding hackathons, and deliver innovative solutions under deadlines. Passionate about continuous learning, exploring AI/ML applications, and contributing to impactful projects that enhance user experience and optimize performance.
+ Eager to leverage technical expertise, adaptability, and strong communication skills to drive innovation and create meaningful contributions in the tech industry.
+    </p>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <a href="https://jiit-commute.vercel.app/" style="text-decoration: none;"><h3 style="color: #ffffff;">JIITCommute</h3></a>
+        <p>Real-time ride sharing app with React, Node.js, and Firebase.</p>
+      </div>
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>Responsive animated portfolio using HTML, CSS, JavaScript.</p>
+      </div>
+      <div class="project-card">
+        <h3>AI Chatbot</h3>
+        <p>Built a conversational bot with Python + NLP models.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:krishna@example.com">krishnachauhan0325@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/yourid" target="_blank">https://www.linkedin.com/in/krishna-chauhan-bb9620292/</a></p>
+    <p>GitHub: <a href="https://github.com/yourid" target="_blank">https://github.com/krishna-0325</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Krishna Chauhan. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Smooth scroll
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+  <!-- Typed.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script>
+    var typed = new Typed(".typed-text", {
+      strings: [
+        "JIIT'27 CSE Undergrad, passionate about DSA & Web Dev",
+        "Skilled in C/C++, Python, Html|Css|Js,React.js",
+        "Exploring innovative tech solutions."
+      ],
+      typeSpeed: 60,
+      backSpeed: 40,
+      loop: true
+    });
+  </script>
+</body>
+</html>
